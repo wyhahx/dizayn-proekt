@@ -9,7 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 
@@ -205,8 +205,9 @@ html.lenis,html.lenis body{height:auto}
 .w{display:inline-block;will-change:transform}
 
 /* ============ ГЕРОЙ С 3D-КРЕСЛОМ ============ */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:var(--bg)}
-.hero__media{position:absolute;inset:0;z-index:-2;overflow:hidden;will-change:transform}
+.hero{position:relative;height:100svh;background:var(--bg)}
+.hero__pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero__media{position:absolute;inset:0;z-index:-2;overflow:hidden;will-change:transform;transform-origin:56% 50%}
 .hero__media video,.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
 .hero__poster{z-index:0}
 .hero__video{z-index:1;opacity:0;transition:opacity .5s ease}
@@ -238,3 +239,29 @@ html.lenis,html.lenis body{height:auto}
   .hero__foot{font-size:9px;letter-spacing:.12em}
   .hero__foot span:last-child{display:none}
 }
+/* ============ ВЛЁТ В 3D-КВАРТИРУ: ПЛАН ============ */
+.plan{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 42%, #191410 0%, #0d0c0a 62%, #080706 100%);opacity:0;visibility:hidden;pointer-events:none;overflow:hidden}
+.plan__stage{position:relative;width:min(100%, calc(100svh * 1.75));aspect-ratio:1400/800;will-change:transform}
+.plan__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}
+.plan__stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 36px rgba(13,12,10,.5)}
+.plan__label{position:absolute;left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border:1px solid rgba(201,160,106,.55);border-radius:999px;background:rgba(13,12,10,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);white-space:nowrap;translate:-50% -50%;will-change:transform,opacity}
+.plan__label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(201,160,106,.22);flex:none}
+.plan__head{position:absolute;left:clamp(18px,6vw,90px);top:clamp(80px,11vh,116px);z-index:6;max-width:min(560px,80vw);pointer-events:none}
+.plan__eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 12px}
+.plan__eyebrow::before{content:"";width:28px;height:1px;background:var(--acc)}
+.plan__title{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.02;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.plan__title em{font-style:italic;color:var(--acc)}
+.plan__hint{position:absolute;left:50%;bottom:clamp(18px,4vh,34px);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);white-space:nowrap;pointer-events:none;opacity:0}
+.plan__hint i{display:block;width:1px;height:24px;background:linear-gradient(180deg,var(--acc),transparent);animation:drip 1.8s ease-in-out infinite}
+@media (max-width:820px){
+  .plan__title{font-size:clamp(1.35rem,6vw,1.8rem)}
+  .plan__eyebrow{font-size:9px;letter-spacing:.16em;margin-bottom:6px}
+  .plan__head{top:72px;left:14px;max-width:calc(100vw - 28px)}
+  .plan__label{font-size:8px;letter-spacing:.06em;padding:4px 7px 4px 6px;gap:4px}
+  .plan__label::before{width:4px;height:4px;box-shadow:0 0 0 2px rgba(201,160,106,.22)}
+  .plan__hint{font-size:8.5px;letter-spacing:.14em}
+}
+/* контрастный градиент сверху, чтобы заголовок плана читался поверх модели */
+.plan::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(150px,28vh,250px);z-index:5;pointer-events:none;background:linear-gradient(180deg, rgba(13,12,10,.95) 0%, rgba(13,12,10,.78) 40%, rgba(13,12,10,0) 100%)}
+.plan__title{text-shadow:0 4px 26px rgba(13,12,10,.85)}
+.plan__eyebrow{text-shadow:0 2px 12px rgba(13,12,10,.9)}

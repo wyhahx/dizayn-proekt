@@ -8,12 +8,6 @@
   var loader = document.getElementById('loader');
   if (!loader) return;
 
-  var force = /[?&]intro=force/.test(location.search);
-  var reduce = !force && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    if (loader.parentNode) loader.parentNode.removeChild(loader);
-    return;
-  }
 
   var closed = false;
   function close() {

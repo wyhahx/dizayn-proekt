@@ -101,3 +101,32 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion: reduce){
   .scroll-hint i{animation:none}
 }
+
+/* ---------- 3D-интро LUVA при загрузке ---------- */
+html.intro-lock, html.intro-lock body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:200;background:#0d0c0a;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  transition:opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1)}
+.intro.is-done{opacity:0;transform:scale(1.07);pointer-events:none}
+.intro::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 55% at 50% 45%, rgba(201,160,106,.14), transparent 70%)}
+.intro-stage{position:relative;width:min(78vw,560px);aspect-ratio:1;display:grid;place-items:center;perspective:1000px}
+.intro-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,160,106,.38);will-change:transform}
+.intro-ring.r1{width:46%;height:46%;animation:ringX 7s linear infinite}
+.intro-ring.r2{width:68%;height:68%;border-color:rgba(244,239,231,.14);animation:ringY 11s linear infinite}
+.intro-ring.r3{width:92%;height:92%;border-color:rgba(201,160,106,.2);animation:ringZ 15s linear infinite}
+@keyframes ringX{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes ringY{from{transform:rotateY(68deg) rotateZ(0)}to{transform:rotateY(68deg) rotateZ(-360deg)}}
+@keyframes ringZ{from{transform:rotateX(60deg) rotateY(18deg) rotateZ(0)}to{transform:rotateX(60deg) rotateY(18deg) rotateZ(360deg)}}
+.intro-word{position:relative;z-index:2;font-family:var(--serif);font-weight:600;
+  font-size:clamp(52px,11vw,132px);letter-spacing:.14em;padding-left:.14em;line-height:1;color:var(--ink);
+  text-shadow:0 0 46px rgba(201,160,106,.35);transform:translateZ(80px)}
+.intro-word::after{content:"";display:block;width:46%;height:1px;margin:14px auto 0;
+  background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+.intro-sub{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+.intro-line{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:180px;height:1px;
+  background:rgba(244,239,231,.14);overflow:hidden}
+.intro-line i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;
+  animation:introLoad 2.3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes introLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.intro-ring{animation:none}.intro{display:none}}

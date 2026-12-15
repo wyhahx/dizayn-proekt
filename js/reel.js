@@ -33,12 +33,19 @@
 
     var M = isMobile ? Object.assign({}, CFG.motion, CFG.mobile) : CFG.motion;
 
+    var lastActive = -1;
     function setActive(i) {
       dots.forEach(function (d, k) {
         d.classList.toggle('is-on', k === i);
         d.classList.toggle('is-past', k < i);
       });
-      if (counter) counter.textContent = ('0' + (i + 1)) + ' / ' + ('0' + n);
+      if (counter) {
+        counter.textContent = ('0' + (i + 1)) + ' / ' + ('0' + n);
+        if (lastActive !== -1 && lastActive !== i && window.gsap) {
+          gsap.fromTo(counter, { y: 7, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: true });
+        }
+      }
+      lastActive = i;
     }
     setActive(0);
 
@@ -59,44 +66,56 @@
         }
       });
 
+      var hint = reel.querySelector('.scroll-hint');
+      if (hint) tl.to(hint, { autoAlpha: 0, y: 12, duration: 0.25, ease: 'power1.in' }, 0.06);
+
       slides.forEach(function (slide, i) {
         var img = slide.querySelector('.slide-img');
         var card = slide.querySelector('.slide-card');
+        var bits = card ? Array.prototype.slice.call(card.querySelectorAll('.num, h2, .sub, .tags span')) : [];
+        var dir = (i % 2 ? 1 : -1);
 
         gsap.set(slide, { autoAlpha: 0, zIndex: 1 });
-        gsap.set(img, { scale: M.inScaleFrom, x: (i % 2 ? 1 : -1) * M.pan });
+        gsap.set(img, { scale: M.inScaleFrom, x: dir * M.pan, y: dir * 14 });
         gsap.set(card, { opacity: 0, y: 28 });
+        gsap.set(bits, { opacity: 0, y: 14 });
 
         var t0 = i; // каждая сцена занимает 1/ n таймлайна
 
         // первая сцена видна сразу
         if (i === 0) {
           gsap.set(slide, { autoAlpha: 1, zIndex: 2 });
-          gsap.set(img, { scale: 1, x: 0 });
+          gsap.set(img, { scale: 1, x: 0, y: 0 });
           gsap.set(card, { opacity: 1, y: 0 });
+          gsap.set(bits, { opacity: 1, y: 0 });
         } else {
           // вход сцены
           tl.to(slide, { autoAlpha: 1, zIndex: 2, duration: 0.18 }, t0 - 0.09);
           tl.fromTo(img,
-            { scale: M.inScaleFrom, x: (i % 2 ? 1 : -1) * M.pan },
-            { scale: M.inScaleTo, x: 0, duration: 1, ease: 'power1.out' }, t0);
+            { scale: M.inScaleFrom, x: dir * M.pan, y: dir * 14 },
+            { scale: M.inScaleTo, x: 0, y: 0, duration: 1, ease: 'power1.out' }, t0);
           tl.to(card, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, t0 + 0.05);
+          tl.to(bits, { opacity: 1, y: 0, duration: 0.22, stagger: 0.06, ease: 'power2.out' }, t0 + 0.08);
         }
 
         // уход сцены
         if (i < n - 1) {
           tl.to(slide, { autoAlpha: 0, duration: 0.18 }, t0 + 1 - 0.09);
           tl.to(img, { scale: M.outScaleTo, duration: 1 }, t0);
+          tl.to(bits, { opacity: 0, y: -12, duration: 0.14, stagger: 0.02, ease: 'power1.in' }, t0 + 1 - 0.27);
           tl.to(card, { opacity: 0, y: -18, duration: 0.2 }, t0 + 1 - 0.22);
           tl.set(slide, { zIndex: 1 }, t0 + 1);
         }
       });
 
-      // финальная плашка
+      // финальная плашка: фон, затем заголовок, текст и кнопки по очереди
       var outro = document.querySelector('.reel-outro');
       if (outro) {
+        var outBits = Array.prototype.slice.call(outro.children);
         gsap.set(outro, { autoAlpha: 0, y: 30 });
+        gsap.set(outBits, { opacity: 0, y: 22 });
         tl.to(outro, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, n - 0.45);
+        tl.to(outBits, { opacity: 1, y: 0, duration: 0.25, stagger: 0.07, ease: 'power2.out' }, n - 0.38);
       }
     }, reel);
 

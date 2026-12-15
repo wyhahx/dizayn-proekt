@@ -99,53 +99,25 @@ a{color:inherit;text-decoration:none}
   .credit{top:64px}
 }
 
-}
-
-/* ---------- экран загрузки LUVA: комета и буквы ---------- */
-.loader{position:fixed;inset:0;z-index:200;background:#0d0c0a;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,26px);
-  transition:opacity .6s ease,visibility .6s ease}
-.loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
-.loader::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(55% 50% at 50% 45%, rgba(201,160,106,.14), transparent 70%)}
-.loader-word{position:relative;display:flex;align-items:baseline;
-  font-family:var(--serif);font-weight:600;font-size:clamp(84px,30vw,520px);
-  letter-spacing:.05em;padding-left:.05em;line-height:.9;color:var(--ink)}
-.loader-word .l{display:inline-block;opacity:0;transform:translateY(.22em) scale(.94);
-  text-shadow:0 0 .35em rgba(201,160,106,.3)}
-.l1{animation:letterIn .55s 1.00s cubic-bezier(.2,.7,.2,1) forwards}
-.l2{animation:letterIn .55s 1.38s cubic-bezier(.2,.7,.2,1) forwards}
-.l3{animation:letterIn .55s 1.76s cubic-bezier(.2,.7,.2,1) forwards}
-.l4{animation:letterIn .55s 2.14s cubic-bezier(.2,.7,.2,1) forwards}
-
-/* комета: летит сверху-справа в точку L */
-.loader-comet{position:absolute;left:.36em;top:.46em;width:.085em;height:.085em;margin:-.0425em 0 0 -.0425em;
-  border-radius:50%;background:#fff;pointer-events:none;
-  box-shadow:0 0 .12em .03em rgba(201,160,106,.75), 0 0 .5em .12em rgba(201,160,106,.28);
-  opacity:0;animation:cometFall 1.0s cubic-bezier(.45,0,.7,1) forwards}
-.loader-comet::before{content:"";position:absolute;left:.05em;top:-.035em;width:1.5em;height:.05em;
-  transform-origin:0 50%;transform:rotate(-16deg);
-  background:linear-gradient(90deg, rgba(255,255,255,.9), rgba(201,160,106,.5) 35%, transparent 100%);
-  border-radius:999px;filter:blur(1px);opacity:.85}
-@keyframes cometFall{
-  0%{opacity:0;transform:translate(46vw,-42vh) scale(.7)}
-  8%{opacity:1}
-  80%{opacity:1}
-  100%{opacity:0;transform:translate(0,0) scale(1.35)}
-}
-/* вспышка в точке удара */
-.loader-flash{position:absolute;left:.36em;top:.46em;width:.085em;height:.085em;margin:-.0425em 0 0 -.0425em;
-  border-radius:50%;pointer-events:none;opacity:0;
-  background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(201,160,106,.55) 35%, transparent 70%);
-  animation:flashHit .9s .95s ease-out forwards}
-@keyframes flashHit{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:scale(26)}}
-@keyframes letterIn{to{opacity:1;transform:none}}
-
-.loader-sub{position:relative;font-family:var(--mono);font-size:clamp(10px,1.1vw,15px);letter-spacing:.42em;
-  text-transform:uppercase;color:var(--dim);opacity:0;animation:loaderFade .7s 2.6s ease forwards}
-.loader-bar{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);width:min(60vw,560px);height:1px;
-  background:rgba(244,239,231,.14);overflow:hidden}
-.loader-bar i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);
-  animation:loaderBar 3.0s .4s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes loaderFade{to{opacity:1}}
-@keyframes loaderBar{to{transform:scaleX(1)}}
+/* ---------- заставка LUVA (по образцу Crystal Cleaning): свет, лучи, блик, заливка ---------- */
+.intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,34px);background:#0d0c0a;overflow:hidden}
+.intro.closing{animation:introFade .55s ease-out forwards}
+@keyframes introFade{to{opacity:0}}
+.intro-bg{position:absolute;inset:-12%;background:radial-gradient(120% 95% at 50% 32%,#3a2f1e 0%,#241c12 38%,#14100b 72%,#070605 100%);animation:introBg 1.4s ease-out both}
+@keyframes introBg{from{transform:scale(1.08);opacity:.85}to{transform:none;opacity:1}}
+.intro-bg::before{content:"";position:absolute;left:-18vmax;top:-24vmax;width:72vmax;height:72vmax;border-radius:50%;background:radial-gradient(circle,rgba(201,160,106,.3) 0%,rgba(201,160,106,0) 62%);filter:blur(14px);animation:introDriftA 11s ease-in-out infinite alternate}
+.intro-bg::after{content:"";position:absolute;right:-24vmax;bottom:-28vmax;width:80vmax;height:80vmax;border-radius:50%;background:radial-gradient(circle,rgba(5,4,2,.65) 0%,rgba(5,4,2,0) 64%);animation:introDriftB 13s ease-in-out infinite alternate}
+@keyframes introDriftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(6vmax,4vmax,0)}}
+@keyframes introDriftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(-5vmax,-4vmax,0)}}
+.intro-rays{position:absolute;inset:-30%;background:linear-gradient(114deg,transparent 40%,rgba(201,160,106,.1) 45%,transparent 48%,rgba(201,160,106,.06) 54%,transparent 58%,rgba(244,239,231,.05) 63%,transparent 67%);animation:introRays 16s linear infinite}
+@keyframes introRays{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.intro-mark{position:relative;display:flex;justify-content:center;width:max-content;max-width:100vw;overflow:hidden;animation:markIn 1.8s cubic-bezier(.2,.7,.3,1) both}
+.intro-name{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(84px,30vw,520px);letter-spacing:.05em;padding-left:.05em;line-height:.9;color:var(--ink);text-shadow:0 24px 48px rgba(0,0,0,.42),0 0 .35em rgba(201,160,106,.18)}
+@keyframes markIn{0%{opacity:0;transform:scale(1.16);filter:blur(18px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+.intro-sheen{position:absolute;inset:0;background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);transform:translateX(-130%);animation:sheen 1.55s ease-in-out .6s forwards;mix-blend-mode:screen;pointer-events:none}
+@keyframes sheen{to{transform:translateX(130%)}}
+.intro-word{position:relative;font-family:var(--mono);font-size:clamp(10px,1vw,13px);letter-spacing:.38em;color:#e2d3b6;text-transform:uppercase;opacity:0;animation:introWord 1s cubic-bezier(.2,.7,.3,1) 1.4s forwards;text-align:center;padding-left:.38em}
+@keyframes introWord{to{opacity:.92}}
+.intro-flood{position:fixed;inset:0;z-index:201;background:#c9a06a;clip-path:circle(0 at 50% 50%);animation:introFlood 1.2s cubic-bezier(.65,0,.2,1) 4s forwards;pointer-events:none}
+@keyframes introFlood{to{clip-path:circle(150% at 50% 50%)}}
+.intro-skip{display:none!important}

@@ -1,6 +1,6 @@
 /* Простой экран загрузки LUVA.
    Ничего не блокирует: скролл и сцены работают сразу.
-   Показ ~1.4 с, потом плавно скрывается. Клик — пропустить.
+   Показ ~3.8 с: комета падает к L, затем проявляются L-U-V-A. Клик — пропустить.
    При prefers-reduced-motion не показывается. */
 (function () {
   'use strict';
@@ -20,6 +20,6 @@
     }, 650);
   }
 
-  var timer = window.setTimeout(close, 1400);
+  var timer = window.setTimeout(close, 3800);
   loader.addEventListener('click', function () { window.clearTimeout(timer); close(); });
 })();

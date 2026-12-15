@@ -159,9 +159,34 @@
       window.setTimeout(waitIntro, 150);
     })();
 
-    /* герой: параллакс при прокрутке */
-    gsap.to('.hero__media', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__inner', { yPercent: -7, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    /* герой: влёт внутрь 3D-квартиры и раскрытие всей планировки */
+    hero.style.height = '220vh';
+    gsap.set('.plan', { autoAlpha: 0 });
+    gsap.set('.plan__img', { scale: 1.5 });
+    gsap.set('.plan__head > *', { opacity: 0, y: 24 });
+    gsap.set('.plan__label', { opacity: 0, scale: 0.55, y: 12 });
+    gsap.set('.plan__hint', { opacity: 0 });
+
+    var fly = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: hero,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1,
+        invalidateOnRefresh: true
+      }
+    });
+    fly.to('.hero__inner', { yPercent: -12, opacity: 0, duration: 0.32, ease: 'power1.in' }, 0)
+       .to('.hero__foot, .hero__side', { opacity: 0, duration: 0.18 }, 0)
+       .to('.hero__veil', { opacity: 0, duration: 0.3 }, 0.08)
+       .to('.hero__media', { scale: 3.1, duration: 0.78, ease: 'power2.in' }, 0.1)
+       .to('.hero__media', { opacity: 0, duration: 0.12 }, 0.74)
+       .set('.plan', { autoAlpha: 1 }, 0.74)
+       .to('.plan__img', { scale: 1, duration: 0.42, ease: 'power2.out' }, 0.74)
+       .to('.plan__head > *', { opacity: 1, y: 0, duration: 0.2, stagger: 0.05, ease: 'power3.out' }, 0.86)
+       .to('.plan__label', { opacity: 1, scale: 1, y: 0, duration: 0.18, stagger: 0.035, ease: 'back.out(1.8)' }, 0.88)
+       .to('.plan__hint', { opacity: 1, duration: 0.15 }, 0.96);
   }
 
   /* ---------- заголовки инфо-секций: появление по словам ---------- */

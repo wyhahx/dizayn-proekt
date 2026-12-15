@@ -20,7 +20,7 @@
     if (on === fallbackOn || !fallback) return;
     fallbackOn = on;
     if (on) {
-      if (!fallback.getAttribute('src')) fallback.src = 'img/arm-loop.webp';
+      if (!fallback.getAttribute('src')) fallback.src = 'img/plan-loop.webp';
       fallback.classList.add('is-on');
     } else {
       fallback.classList.remove('is-on');

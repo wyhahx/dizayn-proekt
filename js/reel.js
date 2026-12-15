@@ -1,0 +1,114 @@
+/* Scroll-история «Квартира 68 м²»: сцены сменяют друг друга по скроллу.
+   Всё через GSAP ScrollTrigger (scrub), без автозапусков.
+   Разметка: .reel > .reel-sticky > .slide (img + .slide-card) */
+(function () {
+  'use strict';
+
+  var CFG = window.REEL_CONFIG;
+  if (!CFG) return;
+
+  var force = /[?&]reel=force/.test(location.search);
+  var reduceMotion = !force && window.matchMedia(CFG.reduceQuery).matches;
+  var isMobile = window.matchMedia('(max-width: 820px)').matches;
+
+  function boot() {
+    var reel = document.querySelector('.reel');
+    if (!reel) return;
+
+    var slides = Array.prototype.slice.call(reel.querySelectorAll('.slide'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('[data-reel-dot]'));
+    var counter = document.querySelector('[data-reel-counter]');
+
+    if (reduceMotion) {
+      reel.classList.add('is-static');
+      slides.forEach(function (s) { s.classList.add('is-on'); });
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // высота секции: по одному экрану на сцену + запас на финал
+    var n = slides.length;
+    reel.style.height = (n * 100) + 'vh';
+
+    var M = isMobile ? Object.assign({}, CFG.motion, CFG.mobile) : CFG.motion;
+
+    function setActive(i) {
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-on', k === i);
+        d.classList.toggle('is-past', k < i);
+      });
+      if (counter) counter.textContent = ('0' + (i + 1)) + ' / ' + ('0' + n);
+    }
+    setActive(0);
+
+    gsap.context(function () {
+      var tl = gsap.timeline({
+        defaults: { ease: M.ease },
+        scrollTrigger: {
+          trigger: reel,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: M.scrub,
+          invalidateOnRefresh: true,
+          onUpdate: function (self) {
+            var p = self.progress * n;
+            var i = Math.min(n - 1, Math.floor(p));
+            setActive(i);
+          }
+        }
+      });
+
+      slides.forEach(function (slide, i) {
+        var img = slide.querySelector('.slide-img');
+        var card = slide.querySelector('.slide-card');
+
+        gsap.set(slide, { autoAlpha: 0, zIndex: 1 });
+        gsap.set(img, { scale: M.inScaleFrom, x: (i % 2 ? 1 : -1) * M.pan });
+        gsap.set(card, { opacity: 0, y: 28 });
+
+        var t0 = i; // каждая сцена занимает 1/ n таймлайна
+
+        // первая сцена видна сразу
+        if (i === 0) {
+          gsap.set(slide, { autoAlpha: 1, zIndex: 2 });
+          gsap.set(img, { scale: 1, x: 0 });
+          gsap.set(card, { opacity: 1, y: 0 });
+        } else {
+          // вход сцены
+          tl.to(slide, { autoAlpha: 1, zIndex: 2, duration: 0.18 }, t0 - 0.09);
+          tl.fromTo(img,
+            { scale: M.inScaleFrom, x: (i % 2 ? 1 : -1) * M.pan },
+            { scale: M.inScaleTo, x: 0, duration: 1, ease: 'power1.out' }, t0);
+          tl.to(card, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' }, t0 + 0.05);
+        }
+
+        // уход сцены
+        if (i < n - 1) {
+          tl.to(slide, { autoAlpha: 0, duration: 0.18 }, t0 + 1 - 0.09);
+          tl.to(img, { scale: M.outScaleTo, duration: 1 }, t0);
+          tl.to(card, { opacity: 0, y: -18, duration: 0.2 }, t0 + 1 - 0.22);
+          tl.set(slide, { zIndex: 1 }, t0 + 1);
+        }
+      });
+
+      // финальная плашка
+      var outro = document.querySelector('.reel-outro');
+      if (outro) {
+        gsap.set(outro, { autoAlpha: 0, y: 30 });
+        tl.to(outro, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, n - 0.45);
+      }
+    }, reel);
+
+    // пересчёт при повороте/ресайзе
+    window.addEventListener('orientationchange', function () {
+      setTimeout(function () { ScrollTrigger.refresh(); }, 300);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

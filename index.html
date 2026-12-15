@@ -9,11 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/living-1.jpg">
+<link rel="preload" as="image" href="img/arm-poster.jpg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<div class="bg" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i></i></div>
 
 <div class="intro" id="intro" role="status" aria-label="LUVA">
@@ -37,7 +38,40 @@
 </header>
 
 <main id="top">
-<section class="reel" aria-label="Комнаты квартиры: прокрутите вниз">
+
+<!-- 00 · Герой с 3D-креслом -->
+<section class="hero" id="hero" aria-label="Квартира 68 м² — дизайн-проект">
+  <div class="hero__media" aria-hidden="true">
+    <img class="hero__poster" src="img/arm-poster.jpg" alt="" width="560" height="316" fetchpriority="high">
+    <video class="hero__video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="img/arm-poster.jpg" width="560" height="316" tabindex="-1" disablepictureinpicture disableremoteplayback x5-playsinline>
+      <source src="img/arm-loop.mp4" type="video/mp4">
+    </video>
+    <img class="hero__fallback" alt="" width="560" height="316" decoding="async">
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <p class="hero__eyebrow" data-enter>Дизайн-проект · Красноярск</p>
+    <h1 class="hero__title">
+      <span class="hero__line" data-enter>Квартира</span>
+      <em class="hero__line hero__line--2" data-enter>68 м²</em>
+    </h1>
+    <p class="hero__lead" data-enter>Одна палитра, шесть пространств: спальня, кухня, прихожая, детская, ванная и санузел. 3D-визуализация, рабочие чертежи и смета.</p>
+    <div class="hero__cta" data-enter>
+      <a class="btn" href="#reel">Смотреть комнаты</a>
+      <a class="btn btn--ghost" href="#about">О проекте</a>
+    </div>
+  </div>
+
+  <div class="hero__side" aria-hidden="true">68 м² · 6 пространств</div>
+
+  <div class="hero__foot">
+    <span data-enter>68 м² · 6 пространств · 12 материалов · 5 оттенков</span>
+    <span data-enter>спальня · кухня · прихожая · детская · ванная · санузел</span>
+  </div>
+</section>
+
+<section class="reel" id="reel" aria-label="Комнаты квартиры: прокрутите вниз">
 
   <div class="reel-sticky">
 
@@ -141,7 +175,7 @@
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="sec-head">
     <div class="eyebrow" data-reveal>О проекте</div>
-    <h2 id="about-title" data-reveal>Одна палитра, <em>шесть пространств</em></h2>
+    <h2 id="about-title">Одна палитра, <em>шесть пространств</em></h2>
     <p data-reveal>Квартира 68 м² собрана вокруг трёх опор: тёплое дерево, спокойный камень и мягкий свет. Каждая комната продолжает соседнюю — без визуального шума.</p>
   </div>
   <div class="stats">
@@ -156,7 +190,7 @@
 <section class="sec" id="palette" aria-labelledby="palette-title">
   <div class="sec-head">
     <div class="eyebrow" data-reveal>Палитра</div>
-    <h2 id="palette-title" data-reveal>Тёплые тона <em>и один металл</em></h2>
+    <h2 id="palette-title">Тёплые тона <em>и один металл</em></h2>
   </div>
   <div class="palette">
     <div class="swatch" data-reveal="swatch"><i style="background:#14110d"></i><b>Графит</b><span>#14110D</span></div>
@@ -171,7 +205,7 @@
 <section class="sec" id="materials" aria-labelledby="materials-title">
   <div class="sec-head">
     <div class="eyebrow" data-reveal>Материалы</div>
-    <h2 id="materials-title" data-reveal>Фактуры, <em>которые держат проект</em></h2>
+    <h2 id="materials-title">Фактуры, <em>которые держат проект</em></h2>
   </div>
   <ul class="mats">
     <li data-reveal>Дуб<span>спальня</span></li>
@@ -193,7 +227,7 @@
 <section class="sec" id="composition" aria-labelledby="comp-title">
   <div class="sec-head">
     <div class="eyebrow" data-reveal>Состав проекта</div>
-    <h2 id="comp-title" data-reveal>Что входит <em>в дизайн-проект</em></h2>
+    <h2 id="comp-title">Что входит <em>в дизайн-проект</em></h2>
   </div>
   <div class="cards">
     <article class="card" data-reveal><div class="n">01</div><h3>Планировка</h3><p>Зонирование, сценарии жизни и расстановка мебели до визуализации.</p></article>
@@ -207,7 +241,7 @@
 <section class="sec" id="steps" aria-labelledby="steps-title">
   <div class="sec-head">
     <div class="eyebrow" data-reveal>Как это работает</div>
-    <h2 id="steps-title" data-reveal>От замера <em>до сметы</em></h2>
+    <h2 id="steps-title">От замера <em>до сметы</em></h2>
   </div>
   <ol class="steps-list">
     <i class="steps-line" aria-hidden="true"></i>
@@ -229,9 +263,11 @@
 
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
 <script src="js/reel-config.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/reel.js"></script>
 <script src="js/scroll-anim.js"></script>
+<script src="js/site-anim.js"></script>
 </body>
 </html>

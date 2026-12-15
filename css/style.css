@@ -98,8 +98,7 @@ a{color:inherit;text-decoration:none}
   .scroll-hint{display:none}
   .credit{top:64px}
 }
-@media (prefers-reduced-motion: reduce){
-  .scroll-hint i{animation:none}
+
 }
 
 /* ---------- экран загрузки LUVA (простой, скролл не блокирует) ---------- */
@@ -125,4 +124,4 @@ a{color:inherit;text-decoration:none}
 @keyframes loaderLine{to{transform:scaleX(1)}}
 @keyframes loaderFade{to{opacity:1}}
 @keyframes loaderBar{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion: reduce){.loader{display:none}}
+/* загрузчик показывается всегда */

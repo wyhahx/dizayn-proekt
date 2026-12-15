@@ -8,7 +8,7 @@
   if (!CFG) return;
 
   var force = /[?&]reel=force/.test(location.search);
-  var reduceMotion = !force && window.matchMedia(CFG.reduceQuery).matches;
+  var reduceMotion = false; // motion включён всегда, даже при системном «уменьшении движения»
   var isMobile = window.matchMedia('(max-width: 820px)').matches;
 
   function boot() {

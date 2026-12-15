@@ -101,27 +101,51 @@ a{color:inherit;text-decoration:none}
 
 }
 
-/* ---------- экран загрузки LUVA (простой, скролл не блокирует) ---------- */
+/* ---------- экран загрузки LUVA: комета и буквы ---------- */
 .loader{position:fixed;inset:0;z-index:200;background:#0d0c0a;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   transition:opacity .6s ease,visibility .6s ease}
 .loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .loader::before{content:"";position:absolute;inset:0;
   background:radial-gradient(55% 50% at 50% 45%, rgba(201,160,106,.14), transparent 70%)}
-.loader-word{position:relative;font-family:var(--serif);font-weight:600;font-size:clamp(52px,11vw,120px);
-  letter-spacing:.14em;padding-left:.14em;line-height:1;color:var(--ink);
-  text-shadow:0 0 46px rgba(201,160,106,.3);animation:loaderIn .9s cubic-bezier(.2,.7,.2,1) both}
-.loader-word::after{content:"";display:block;width:46%;height:1px;margin:14px auto 0;
-  background:linear-gradient(90deg,transparent,var(--acc),transparent);
-  transform:scaleX(0);animation:loaderLine .9s .35s cubic-bezier(.2,.7,.2,1) forwards}
+.loader-word{position:relative;display:flex;align-items:baseline;
+  font-family:var(--serif);font-weight:600;font-size:clamp(52px,11vw,120px);
+  letter-spacing:.14em;padding-left:.14em;line-height:1;color:var(--ink)}
+.loader-word .l{display:inline-block;opacity:0;transform:translateY(18px) scale(.94);
+  text-shadow:0 0 46px rgba(201,160,106,.3)}
+.l1{animation:letterIn .55s 1.00s cubic-bezier(.2,.7,.2,1) forwards}
+.l2{animation:letterIn .55s 1.38s cubic-bezier(.2,.7,.2,1) forwards}
+.l3{animation:letterIn .55s 1.76s cubic-bezier(.2,.7,.2,1) forwards}
+.l4{animation:letterIn .55s 2.14s cubic-bezier(.2,.7,.2,1) forwards}
+
+/* комета: летит сверху-справа в точку L */
+.loader-comet{position:absolute;left:.38em;top:.44em;width:10px;height:10px;margin:-5px 0 0 -5px;
+  border-radius:50%;background:#fff;pointer-events:none;
+  box-shadow:0 0 18px 6px rgba(201,160,106,.75), 0 0 60px 16px rgba(201,160,106,.28);
+  opacity:0;animation:cometFall 1.0s cubic-bezier(.45,0,.7,1) forwards}
+.loader-comet::before{content:"";position:absolute;left:6px;top:-4px;width:150px;height:6px;
+  transform-origin:0 50%;transform:rotate(-16deg);
+  background:linear-gradient(90deg, rgba(255,255,255,.9), rgba(201,160,106,.5) 35%, transparent 100%);
+  border-radius:999px;filter:blur(1px);opacity:.85}
+@keyframes cometFall{
+  0%{opacity:0;transform:translate(46vw,-42vh) scale(.7)}
+  8%{opacity:1}
+  80%{opacity:1}
+  100%{opacity:0;transform:translate(0,0) scale(1.35)}
+}
+/* вспышка в точке удара */
+.loader-flash{position:absolute;left:.38em;top:.44em;width:10px;height:10px;margin:-5px 0 0 -5px;
+  border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(201,160,106,.55) 35%, transparent 70%);
+  animation:flashHit .9s .95s ease-out forwards}
+@keyframes flashHit{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:scale(26)}}
+@keyframes letterIn{to{opacity:1;transform:none}}
+
 .loader-sub{position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--dim);opacity:0;animation:loaderFade .6s .5s ease forwards}
+  text-transform:uppercase;color:var(--dim);opacity:0;animation:loaderFade .7s 2.6s ease forwards}
 .loader-bar{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:180px;height:1px;
   background:rgba(244,239,231,.14);overflow:hidden}
 .loader-bar i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);
-  animation:loaderBar 1.4s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes loaderIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes loaderLine{to{transform:scaleX(1)}}
+  animation:loaderBar 3.0s .4s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes loaderFade{to{opacity:1}}
 @keyframes loaderBar{to{transform:scaleX(1)}}
-/* загрузчик показывается всегда */
